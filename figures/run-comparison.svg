@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 108" width="640" height="108" role="img"><rect x="0.5" y="0.5" width="639" height="107" rx="12" fill="#0b0f14" stroke="#2a323c"/>
+<text x="16" y="31" fill="#3fb950" font-family="Consolas,Menlo,monospace" font-size="13" font-weight="700">01 &#10095;</text>
+<rect x="64.0" y="14" width="106.0" height="24" rx="12" fill="#ffcb2f"/><text x="75.0" y="30.5" fill="#1f1f1f" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" textLength="84.0" lengthAdjust="spacingAndGlyphs">New Notebook</text>
+<text x="175.0" y="31" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="7.0" lengthAdjust="spacingAndGlyphs">→</text>
+<rect x="187.0" y="14" width="127.0" height="24" rx="12" fill="#ffcb2f"/><text x="198.0" y="30.5" fill="#1f1f1f" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" textLength="105.0" lengthAdjust="spacingAndGlyphs">Import Notebook</text>
+<text x="319.0" y="31" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="133.0" lengthAdjust="spacingAndGlyphs">→ one notebook from</text>
+<rect x="457.0" y="15" width="97.6" height="22" rx="5" fill="#1c2733"/><text x="464.0" y="30" fill="#7ee0c3" font-family="Consolas,Menlo,monospace" font-size="12.5" font-weight="700" textLength="83.6" lengthAdjust="spacingAndGlyphs">comparison/</text>
+<text x="64.0" y="61" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="77.0" lengthAdjust="spacingAndGlyphs">for example</text>
+<rect x="146.0" y="45" width="287.6" height="22" rx="5" fill="#1c2733"/><text x="153.0" y="60" fill="#7ee0c3" font-family="Consolas,Menlo,monospace" font-size="12.5" font-weight="700" textLength="273.6" lengthAdjust="spacingAndGlyphs">comparison/ResNet-18/ResNet-18.ipynb</text>
+<text x="16" y="91" fill="#3fb950" font-family="Consolas,Menlo,monospace" font-size="13" font-weight="700">02 &#10095;</text>
+<text x="64.0" y="91" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="322.0" lengthAdjust="spacingAndGlyphs">Add the same three datasets and settings, then</text>
+<rect x="391.0" y="74" width="183.0" height="24" rx="12" fill="#ffcb2f"/><text x="402.0" y="90.5" fill="#1f1f1f" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" textLength="161.0" lengthAdjust="spacingAndGlyphs">Save &amp; Run All (Commit)</text>
+</svg>

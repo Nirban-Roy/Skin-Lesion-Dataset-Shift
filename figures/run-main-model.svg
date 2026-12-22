@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 318" width="640" height="318" role="img"><rect x="0.5" y="0.5" width="639" height="317" rx="12" fill="#0b0f14" stroke="#2a323c"/>
+<text x="16" y="31" fill="#3fb950" font-family="Consolas,Menlo,monospace" font-size="13" font-weight="700">01 &#10095;</text>
+<text x="64.0" y="31" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="35.0" lengthAdjust="spacingAndGlyphs">Press</text>
+<rect x="104.0" y="15" width="67.2" height="22" rx="5" fill="#1c2733"/><text x="111.0" y="30" fill="#7ee0c3" font-family="Consolas,Menlo,monospace" font-size="12.5" font-weight="700" textLength="53.2" lengthAdjust="spacingAndGlyphs">&lt;&gt; Code</text>
+<text x="176.2" y="31" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="28.0" lengthAdjust="spacingAndGlyphs">then</text>
+<rect x="209.2" y="14" width="106.0" height="24" rx="12" fill="#ffcb2f"/><text x="220.2" y="30.5" fill="#1f1f1f" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" textLength="84.0" lengthAdjust="spacingAndGlyphs">Download ZIP</text>
+<text x="320.2" y="31" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="84.0" lengthAdjust="spacingAndGlyphs">and unzip it</text>
+<text x="16" y="61" fill="#3fb950" font-family="Consolas,Menlo,monospace" font-size="13" font-weight="700">02 &#10095;</text>
+<text x="64.0" y="61" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="189.0" lengthAdjust="spacingAndGlyphs">Log in to kaggle.com, press</text>
+<rect x="258.0" y="44" width="78.0" height="24" rx="12" fill="#ffcb2f"/><text x="269.0" y="60.5" fill="#1f1f1f" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" textLength="56.0" lengthAdjust="spacingAndGlyphs">+ Create</text>
+<text x="341.0" y="61" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="28.0" lengthAdjust="spacingAndGlyphs">then</text>
+<rect x="374.0" y="44" width="106.0" height="24" rx="12" fill="#ffcb2f"/><text x="385.0" y="60.5" fill="#1f1f1f" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" textLength="84.0" lengthAdjust="spacingAndGlyphs">New Notebook</text>
+<text x="16" y="91" fill="#3fb950" font-family="Consolas,Menlo,monospace" font-size="13" font-weight="700">03 &#10095;</text>
+<rect x="64.0" y="74" width="50.0" height="24" rx="12" fill="#ffcb2f"/><text x="75.0" y="90.5" fill="#1f1f1f" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" textLength="28.0" lengthAdjust="spacingAndGlyphs">File</text>
+<text x="119.0" y="91" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="7.0" lengthAdjust="spacingAndGlyphs">→</text>
+<rect x="131.0" y="74" width="127.0" height="24" rx="12" fill="#ffcb2f"/><text x="142.0" y="90.5" fill="#1f1f1f" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" textLength="105.0" lengthAdjust="spacingAndGlyphs">Import Notebook</text>
+<text x="263.0" y="91" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="7.0" lengthAdjust="spacingAndGlyphs">→</text>
+<rect x="64.0" y="105" width="394.0" height="22" rx="5" fill="#1c2733"/><text x="71.0" y="120" fill="#7ee0c3" font-family="Consolas,Menlo,monospace" font-size="12.5" font-weight="700" textLength="380.0" lengthAdjust="spacingAndGlyphs">main-model/Proposed-Network/Proposed-Network.ipynb</text>
+<text x="16" y="151" fill="#3fb950" font-family="Consolas,Menlo,monospace" font-size="13" font-weight="700">04 &#10095;</text>
+<rect x="64.0" y="134" width="99.0" height="24" rx="12" fill="#ffcb2f"/><text x="75.0" y="150.5" fill="#1f1f1f" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" textLength="77.0" lengthAdjust="spacingAndGlyphs">+ Add Input</text>
+<text x="168.0" y="151" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="203.0" lengthAdjust="spacingAndGlyphs">and add these three datasets:</text>
+<rect x="64.0" y="165" width="264.8" height="22" rx="5" fill="#1c2733"/><text x="71.0" y="180" fill="#7ee0c3" font-family="Consolas,Menlo,monospace" font-size="12.5" font-weight="700" textLength="250.8" lengthAdjust="spacingAndGlyphs">kmader/skin-cancer-mnist-ham10000</text>
+<rect x="333.8" y="165" width="158.4" height="22" rx="5" fill="#1c2733"/><text x="340.8" y="180" fill="#7ee0c3" font-family="Consolas,Menlo,monospace" font-size="12.5" font-weight="700" textLength="144.4" lengthAdjust="spacingAndGlyphs">andrewmvd/isic-2019</text>
+<rect x="64.0" y="195" width="188.8" height="22" rx="5" fill="#1c2733"/><text x="71.0" y="210" fill="#7ee0c3" font-family="Consolas,Menlo,monospace" font-size="12.5" font-weight="700" textLength="174.8" lengthAdjust="spacingAndGlyphs">mahdavi1202/skin-cancer</text>
+<text x="16" y="241" fill="#3fb950" font-family="Consolas,Menlo,monospace" font-size="13" font-weight="700">05 &#10095;</text>
+<text x="64.0" y="241" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="112.0" lengthAdjust="spacingAndGlyphs">Session options:</text>
+<rect x="181.0" y="224" width="85.0" height="24" rx="12" fill="#ffcb2f"/><text x="192.0" y="240.5" fill="#1f1f1f" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" textLength="63.0" lengthAdjust="spacingAndGlyphs">GPU T4 x2</text>
+<text x="16" y="271" fill="#3fb950" font-family="Consolas,Menlo,monospace" font-size="13" font-weight="700">06 &#10095;</text>
+<rect x="64.0" y="254" width="106.0" height="24" rx="12" fill="#ffcb2f"/><text x="75.0" y="270.5" fill="#1f1f1f" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" textLength="84.0" lengthAdjust="spacingAndGlyphs">Save Version</text>
+<text x="175.0" y="271" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="7.0" lengthAdjust="spacingAndGlyphs">→</text>
+<rect x="187.0" y="254" width="183.0" height="24" rx="12" fill="#ffcb2f"/><text x="198.0" y="270.5" fill="#1f1f1f" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" textLength="161.0" lengthAdjust="spacingAndGlyphs">Save &amp; Run All (Commit)</text>
+<text x="375.0" y="271" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="7.0" lengthAdjust="spacingAndGlyphs">→</text>
+<rect x="387.0" y="254" width="50.0" height="24" rx="12" fill="#ffcb2f"/><text x="398.0" y="270.5" fill="#1f1f1f" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" textLength="28.0" lengthAdjust="spacingAndGlyphs">Save</text>
+<text x="16" y="301" fill="#3fb950" font-family="Consolas,Menlo,monospace" font-size="13" font-weight="700">07 &#10095;</text>
+<text x="64.0" y="301" fill="#d7e3ee" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" textLength="203.0" lengthAdjust="spacingAndGlyphs">From the Output tab, download</text>
+<rect x="272.0" y="285" width="105.2" height="22" rx="5" fill="#1c2733"/><text x="279.0" y="300" fill="#7ee0c3" font-family="Consolas,Menlo,monospace" font-size="12.5" font-weight="700" textLength="91.2" lengthAdjust="spacingAndGlyphs">results.json</text>
+</svg>

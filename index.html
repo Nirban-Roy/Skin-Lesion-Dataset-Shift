@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin Lesion Dataset Shift</title>
+<meta name="description" content="A hybrid hyperbolic network for skin lesion classification, tested on another hospital and on smartphone photographs.">
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--card:#fff;--ink:#14213d;--soft:#4b5b78;--line:#d3dcec;--deep:#19376d;--acc:#d9730d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.15;font-weight:600}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);margin-bottom:10px;color:var(--deep)}
+h3{font-size:1.15rem;margin:26px 0 10px;color:var(--deep)}
+img{max-width:100%;height:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--deep)}
+nav div{max-width:980px;margin:auto;display:flex;gap:4px;padding:10px 16px;overflow-x:auto}
+nav a{color:#dfe8f8;text-decoration:none;font-size:.9rem;font-weight:600;padding:4px 14px;border-radius:20px;white-space:nowrap}
+nav a:hover{background:var(--acc);color:#fff}
+.wrap{max-width:980px;margin:auto;padding:0 20px}
+header{background:linear-gradient(120deg,#0b2447,#19376d 55%,#576cbc);color:#fff;padding:clamp(40px,8vw,76px) 0}
+header h1{font-size:clamp(2.1rem,6.5vw,3.4rem)}
+header p{max-width:58ch;margin:14px 0 24px;color:#e4ecfb;font-size:1.05rem}
+.eyebrow{color:var(--acc);font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+header .eyebrow{color:#ffc477}
+.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:30px;padding:11px 22px;font-weight:700;font-size:.95rem;text-decoration:none;margin:0 8px 8px 0}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px #ffffffa0}
+section{padding:clamp(36px,6vw,56px) 0 0}
+.lead{color:var(--soft);max-width:70ch;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border-radius:20px;padding:5px 14px;font-weight:700;font-size:.85rem;color:#fff}
+.ben{background:#2f7d5b}.mal{background:#c53030}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--deep);border-radius:14px;padding:16px}
+.card b{display:block;color:var(--deep);margin-bottom:4px}
+.card span{color:var(--soft);font-size:.92rem}
+figure{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+figcaption{font-size:.9rem;color:var(--soft);margin-top:8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem;background:#fff}
+th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--deep)}
+tr.me td{background:#fdf0e0;font-weight:700}
+.bar{display:grid;grid-template-columns:130px 1fr 48px;align-items:center;gap:8px;font-size:.86rem;margin:4px 0}
+.bar i{display:block;height:14px;border-radius:7px;background:#8fa3d6}
+.bar.me i{background:var(--acc)}
+.bar.me span,.bar.me b{color:var(--acc);font-weight:800}
+.term{background:#0b0f14;border:1px solid #2a323c;border-radius:12px;padding:14px 16px;margin-bottom:14px;color:#d7e3ee}
+.line{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;padding:6px 0;font-size:.92rem;line-height:2}
+.line b{color:#3fb950;font:700 .85rem/2.15 Consolas,Menlo,monospace}
+.term code{background:#1c2733;color:#7ee0c3;font-weight:700;padding:2px 7px}
+.ui{display:inline-block;border-radius:20px;padding:0 11px;font-size:.82rem;font-weight:700;line-height:1.75}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;color:var(--deep)}
+details[open]>summary{margin-bottom:10px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 16px}
+.note{background:#fff7ec;border:1px solid #f0d3ac;border-radius:12px;padding:12px 16px;margin:14px 0;font-size:.93rem}
+code{background:#e6ecf8;border-radius:5px;padding:1px 6px;font-size:.85em;overflow-wrap:anywhere}
+ol{padding-left:22px}
+li{margin-bottom:6px}
+footer{text-align:center;color:var(--soft);padding:40px 16px 30px;font-size:.9rem}
+footer a{color:var(--deep);font-weight:700}
+@media(max-width:760px){.grid,.legend{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:104px 1fr 44px;font-size:.78rem}}
+</style>
+</head>
+<body>
+<nav><div><a href="#concept">Concept</a><a href="#architecture">Architecture</a><a href="#data">Data</a><a href="#results">Results</a><a href="#code">Code</a></div></nav>
+<header><div class="wrap">
+<div class="eyebrow">Python research code</div>
+<h1>Skin Lesion Dataset Shift</h1>
+<p>A small network that sorts skin lesion images into seven classes. It learns from one clinic and is tested on another hospital and on smartphone photographs.</p>
+<a class="btn" href="#concept">Read more</a><a class="btn ghost" href="#results">Jump to results</a>
+</div></header>
+
+<section id="concept"><div class="wrap">
+<div class="eyebrow">The concept</div><h2>What it does</h2>
+<p class="lead">A doctor looks at a close-up photograph of a skin spot and decides what kind of lesion it is. The network does the same and names one of seven classes. Four of them are usually harmless and three are cancer or can become cancer. The network keeps this family tree in its answer by placing the classes on a curved surface, called hyperbolic space, where a tree needs little room.</p>
+<div class="chips"><span class="chip ben">nevus (nv)</span><span class="chip ben">benign keratosis (bkl)</span><span class="chip ben">dermatofibroma (df)</span><span class="chip ben">vascular lesion (vasc)</span><span class="chip mal">melanoma (mel)</span><span class="chip mal">basal cell carcinoma (bcc)</span><span class="chip mal">actinic keratosis (akiec)</span></div>
+<div class="legend">
+<div class="card" style="border-top-color:#2f7d5b"><b>Green label: benign group</b><span>Lesions that are usually harmless: nevus (a common mole), benign keratosis, dermatofibroma and vascular lesions. They are the four leaves on the benign branch of the class tree.</span></div>
+<div class="card" style="border-top-color:#c53030"><b>Red label: malignant group</b><span>Lesions that are cancer or can turn into cancer: melanoma, basal cell carcinoma and actinic keratosis. They are the three leaves on the malignant branch. Mixing up a red class with a green one is the most serious kind of mistake.</span></div>
+</div>
+<div class="grid">
+<div class="card"><b>Small</b><span>6.8 million parameters and 0.82 GFLOPs at 160 by 160 pixels.</span></div>
+<div class="card"><b>From scratch</b><span>No pretrained weights. Every network, ours and the ten others, starts from random weights.</span></div>
+<div class="card"><b>Tested on new data</b><span>Images from another hospital and photographs taken with phones.</span></div>
+</div>
+</div></section>
+
+<section id="architecture"><div class="wrap">
+<div class="eyebrow">The network</div><h2>Architecture</h2>
+<p class="lead">The image passes a stem, two stages of inverted residual (MBConv) blocks and two groups of hybrid blocks. Each hybrid block mixes locally, then in space, then across channels. The last step is a head that gives every class a hyperplane in the Poincaré ball and takes the signed distance of the feature to it as the class score.</p>
+<figure><img src="figures/architecture.png" alt="Architecture of the proposed network"><figcaption>Architecture of the proposed network.</figcaption></figure>
+</div></section>
+
+<section id="data"><div class="wrap">
+<div class="eyebrow">The data</div><h2>Three collections</h2>
+<div class="scroll"><table>
+<tr><th>Collection</th><th>What it is</th><th>Images</th><th>Used for</th></tr>
+<tr><td>HAM10000</td><td>Dermoscopy, Vienna and Queensland</td><td>10015</td><td>Training (7004), validation (1013), test (1998), split by lesion</td></tr>
+<tr><td>BCN20000</td><td>Dermoscopy, a hospital in Barcelona (the part inside ISIC 2019)</td><td>12413</td><td>Test only</td></tr>
+<tr><td>PAD-UFES-20</td><td>Photographs taken with smartphones</td><td>2298</td><td>Test only, also by skin type</td></tr>
+</table></div>
+<p class="note">Many HAM10000 lesions have several images, so the split keeps all images of one lesion in the same part. Squamous cell carcinoma has no class of its own and is left out of the seven-class scores.</p>
+</div></section>
+
+<section id="results"><div class="wrap">
+<div class="eyebrow">The numbers</div><h2>Results</h2>
+<p class="lead">The score is the balanced accuracy, the mean recall over the seven classes, on the HAM10000 test lesions (HAM), on BCN20000 (BCN) and on PAD-UFES-20 (PAD). AUROC is the area under the curve for telling benign from malignant lesions.</p>
+<div class="card"><b>Balanced accuracy on the HAM10000 test lesions</b><div style="margin-top:10px">
+<div class="bar me"><span>Proposed network</span><i style="width:100.0%"></i><b>0.664</b></div>
+<div class="bar"><span>ResNet-18</span><i style="width:95.9%"></i><b>0.637</b></div>
+<div class="bar"><span>EfficientNet-B0</span><i style="width:94.3%"></i><b>0.626</b></div>
+<div class="bar"><span>ResNet-50</span><i style="width:92.3%"></i><b>0.613</b></div>
+<div class="bar"><span>DenseNet-121</span><i style="width:91.2%"></i><b>0.606</b></div>
+<div class="bar"><span>Swin-T</span><i style="width:89.9%"></i><b>0.597</b></div>
+<div class="bar"><span>MedMamba-lite</span><i style="width:88.3%"></i><b>0.586</b></div>
+<div class="bar"><span>ViT-S</span><i style="width:86.9%"></i><b>0.577</b></div>
+<div class="bar"><span>Vim-lite</span><i style="width:86.6%"></i><b>0.575</b></div>
+<div class="bar"><span>ConvNeXt-T</span><i style="width:83.4%"></i><b>0.554</b></div>
+<div class="bar"><span>MobileNetV3</span><i style="width:82.7%"></i><b>0.549</b></div>
+</div></div>
+<p class="note">Reading the bars: the proposed network has the highest score, but its paired bootstrap interval against ResNet-18 and EfficientNet-B0 includes zero, so these three are tied. On BCN20000 and PAD-UFES-20 every network loses about 0.3 of balanced accuracy and the proposed network stays within the range of the others. All scores are single runs with seed 42.</p>
+<h3>Graph</h3>
+<figure><a href="figures/training_curves.png" target="_blank"><img src="figures/training_curves.png" alt="Validation balanced accuracy during training" style="max-width:520px;margin:auto"></a><figcaption><b>How to read it:</b> each line is the balanced accuracy on the validation lesions after every training epoch, and higher is better.<br><b>What it shows:</b> the proposed network (red) keeps rising until the end of training, while the best baselines level off earlier.</figcaption></figure>
+<h3>Tables</h3>
+<details><summary>All 11 networks</summary><div class="scroll"><table>
+<tr><th>Model</th><th>Param. (M)</th><th>GFLOPs</th><th>HAM</th><th>BCN</th><th>PAD</th><th>Malignant AUROC</th></tr>
+<tr class="me"><td>Proposed network</td><td>6.8</td><td>0.82</td><td>0.664</td><td>0.284</td><td>0.336</td><td>0.902</td></tr>
+<tr><td>ResNet-18</td><td>11.2</td><td>0.93</td><td>0.637</td><td>0.294</td><td>0.324</td><td>0.908</td></tr>
+<tr><td>EfficientNet-B0</td><td>4.0</td><td>0.20</td><td>0.626</td><td>0.317</td><td>0.312</td><td>0.898</td></tr>
+<tr><td>ResNet-50</td><td>23.5</td><td>2.09</td><td>0.613</td><td>0.292</td><td>0.311</td><td>0.908</td></tr>
+<tr><td>DenseNet-121</td><td>7.0</td><td>1.45</td><td>0.606</td><td>0.306</td><td>0.318</td><td>0.905</td></tr>
+<tr><td>Swin-T</td><td>27.5</td><td>2.26</td><td>0.597</td><td>0.258</td><td>0.296</td><td>0.895</td></tr>
+<tr><td>MedMamba-lite</td><td>3.0</td><td>0.21</td><td>0.586</td><td>0.274</td><td>0.335</td><td>0.909</td></tr>
+<tr><td>ViT-S</td><td>21.6</td><td>0.03</td><td>0.577</td><td>0.265</td><td>0.299</td><td>0.885</td></tr>
+<tr><td>Vim-lite</td><td>2.8</td><td>0.29</td><td>0.575</td><td>0.275</td><td>0.325</td><td>0.894</td></tr>
+<tr><td>ConvNeXt-T</td><td>27.8</td><td>2.27</td><td>0.554</td><td>0.265</td><td>0.340</td><td>0.890</td></tr>
+<tr><td>MobileNetV3</td><td>3.0</td><td>0.11</td><td>0.549</td><td>0.245</td><td>0.299</td><td>0.872</td></tr>
+</table></div><p class="note">HAM, BCN and PAD are the balanced accuracies on HAM10000 (test lesions), BCN20000 and PAD-UFES-20. Malignant AUROC is the area under the curve for telling benign from malignant lesions on HAM10000.</p></details>
+<details><summary>The eight variants of the proposed network</summary><p class="lead">Conv or SSM is the spatial mixer of the last two blocks (depthwise convolution or four-direction state space layer). Flat or Tree is the head. Hyperbolic or Euclidean is the space of the class scores. The variants are ordered by validation balanced accuracy, which is the only score used to choose between them. Minutes is the training time on one T4 GPU.</p><div class="scroll"><table>
+<tr><th>Variant</th><th>Validation</th><th>HAM</th><th>BCN</th><th>PAD</th><th>Minutes</th></tr>
+<tr class=me><td>Conv-Flat-Hyperbolic (proposed)</td><td>0.742</td><td>0.664</td><td>0.284</td><td>0.336</td><td>33</td></tr>
+<tr><td>Conv-Flat-Euclidean</td><td>0.739</td><td>0.653</td><td>0.308</td><td>0.317</td><td>32</td></tr>
+<tr><td>SSM-Flat-Euclidean</td><td>0.732</td><td>0.674</td><td>0.278</td><td>0.298</td><td>83</td></tr>
+<tr><td>Conv-Tree-Hyperbolic</td><td>0.722</td><td>0.643</td><td>0.283</td><td>0.304</td><td>34</td></tr>
+<tr><td>Conv-Tree-Euclidean</td><td>0.720</td><td>0.640</td><td>0.275</td><td>0.313</td><td>33</td></tr>
+<tr><td>SSM-Flat-Hyperbolic</td><td>0.701</td><td>0.672</td><td>0.285</td><td>0.334</td><td>83</td></tr>
+<tr><td>SSM-Tree-Hyperbolic</td><td>0.699</td><td>0.638</td><td>0.284</td><td>0.338</td><td>84</td></tr>
+<tr><td>SSM-Tree-Euclidean</td><td>0.690</td><td>0.648</td><td>0.287</td><td>0.309</td><td>84</td></tr>
+</table></div></details>
+</div></section>
+
+<section id="code"><div class="wrap">
+<div class="eyebrow">The code</div><h2>Run it yourself</h2>
+<p class="lead">You need a web browser and a free Kaggle account, which gives you a GPU.</p>
+<a class="btn" href="https://github.com/Nirban-Roy/Skin-Lesion-Dataset-Shift/archive/refs/heads/main.zip">Download the code (.zip)</a>
+<h3>Main model</h3>
+<div class="term">
+<div class="line"><b>01 &#10095;</b><span>Get the code: press <span class="ui" style="background:#238636;color:#ffffff">&lt;&gt; Code</span> and then <span class="ui" style="background:#30363d;color:#ffffff">Download ZIP</span> Unzip it.</span></div>
+<div class="line"><b>02 &#10095;</b><span>Log in to kaggle.com, press <span class="ui" style="background:#ffcb2f;color:#1f1f1f">+ Create</span> then <span class="ui" style="background:#ffcb2f;color:#1f1f1f">New Notebook</span></span></div>
+<div class="line"><b>03 &#10095;</b><span><span class="ui" style="background:#ffcb2f;color:#1f1f1f">File</span> &rarr; <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Import Notebook</span> &rarr; <code>main-model/Proposed-Network/Proposed-Network.ipynb</code></span></div>
+<div class="line"><b>04 &#10095;</b><span><span class="ui" style="background:#ffcb2f;color:#1f1f1f">+ Add Input</span> &rarr; add these three datasets: <code>kmader/skin-cancer-mnist-ham10000</code> <code>andrewmvd/isic-2019</code> <code>mahdavi1202/skin-cancer</code></span></div>
+<div class="line"><b>05 &#10095;</b><span>Session options: <span class="ui" style="background:#ffcb2f;color:#1f1f1f">GPU T4 x2</span></span></div>
+<div class="line"><b>06 &#10095;</b><span><span class="ui" style="background:#30363d;color:#ffffff">Save Version</span> &rarr; <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Save &amp; Run All (Commit)</span> &rarr; <span class="ui" style="background:#30363d;color:#ffffff">Save</span></span></div>
+<div class="line"><b>07 &#10095;</b><span>From the <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Output</span> tab, download <code>results.json</code>.</span></div>
+</div>
+<h3>Comparison models</h3>
+<div class="term">
+<div class="line"><b>01 &#10095;</b><span><span class="ui" style="background:#ffcb2f;color:#1f1f1f">New Notebook</span> &rarr; <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Import Notebook</span> &rarr; one notebook from <code>comparison/</code> for example <code>comparison/ResNet-18/ResNet-18.ipynb</code></span></div>
+<div class="line"><b>02 &#10095;</b><span>Add the same three datasets and settings, then <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Save &amp; Run All (Commit)</span></span></div>
+</div>
+<p class="note">The trained weights are not stored here because of their size. Results of a new run can differ slightly. This is research code and not a medical device.</p>
+</div></section>
+
+<footer>Datasets: HAM10000 (Tschandl et al.), BCN20000 (Hern&aacute;ndez-P&eacute;rez et al.), PAD-UFES-20 (Pacheco et al.).</footer>
+</body>
+</html>
